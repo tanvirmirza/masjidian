@@ -1,6 +1,6 @@
 import 'package:hive/hive.dart';
 
-part 'prayer_log_model.g.dart';
+///part 'prayer_log_model.g.dart';
 
 @HiveType(typeId: 5)
 class PrayerLogModel {

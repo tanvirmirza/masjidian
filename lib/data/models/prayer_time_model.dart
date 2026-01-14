@@ -1,6 +1,6 @@
 import 'package:hive/hive.dart';
 
-part 'prayer_time_model.g.dart';
+//part 'prayer_time_model.g.dart';
 
 @HiveType(typeId: 2)
 class PrayerTimeModel {

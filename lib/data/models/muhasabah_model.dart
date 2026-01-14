@@ -1,6 +1,6 @@
 import 'package:hive/hive.dart';
 
-part 'muhasabah_model.g.dart';
+///part 'muhasabah_model.g.dart';
 
 @HiveType(typeId: 4)
 class MuhasabahModel {

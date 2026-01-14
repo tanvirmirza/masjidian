@@ -1,6 +1,6 @@
 import 'package:hive/hive.dart';
 
-part 'badge_model.g.dart';
+///part 'badge_model.g.dart';
 
 @HiveType(typeId: 6)
 class BadgeModel {

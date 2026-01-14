@@ -4,6 +4,10 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'core/config/service_locator.dart';
 import 'core/theme/app_theme.dart';
 import 'presentation/pages/splash/splash_page.dart';
+import 'presentation/bloc/mosque/mosque_bloc.dart';
+import 'presentation/bloc/ayah/ayah_bloc.dart';
+import 'presentation/bloc/prayer_tracker/prayer_tracker_bloc.dart';
+import 'presentation/routes/app_router.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -18,17 +22,34 @@ void main() async {
 }
 
 class MasjidianApp extends StatelessWidget {
-  const MasjidianApp({Key? key}) : super(key: key);
+  const MasjidianApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Masjidian',
-      theme: AppTheme.lightTheme,
-      darkTheme: AppTheme.darkTheme,
-      themeMode: ThemeMode.light,
-      home: const SplashPage(),
-      debugShowCheckedModeBanner: false,
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (context) => MosqueBloc(
+          getNearbyMosques: context.read(),
+          getMosqueDetails: context.read(),
+        )),
+        BlocProvider(create: (context) => AyahBloc(
+          getMoodBasedAyah: context.read(),
+          getAyahOfDay: context.read(),
+        )),
+        BlocProvider(create: (context) => PrayerTrackerBloc(
+          savePrayerLog: context.read(),
+          getPrayerLogs: context.read(),
+        )),
+      ],
+      child: MaterialApp(
+        title: 'Masjidian',
+        theme: AppTheme.lightTheme,
+        darkTheme: AppTheme.darkTheme,
+        themeMode: ThemeMode.light,
+        home: const SplashPage(),
+        onGenerateRoute: AppRouter.onGenerateRoute,
+        debugShowCheckedModeBanner: false,
+      ),
     );
   }
 }

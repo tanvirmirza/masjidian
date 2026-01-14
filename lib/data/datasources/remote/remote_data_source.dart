@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import '../../constants/api_endpoints.dart';
+import 'package:masjidian/core/constants/api_endpoints.dart';
 import '../../models/mosque_model.dart';
 import '../../models/ayah_model.dart';
 

@@ -126,7 +126,7 @@ class AppTheme {
           borderRadius: BorderRadius.circular(20),
         ),
       ),
-      cardTheme: CardTheme(
+      cardTheme: CardThemeData(
         color: surfaceColor,
         elevation: 2,
         shape: RoundedRectangleBorder(

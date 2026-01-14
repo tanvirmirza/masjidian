@@ -1,6 +1,6 @@
 import 'package:hive/hive.dart';
 
-part 'ayah_model.g.dart';
+///part 'ayah_model.g.dart';
 
 @HiveType(typeId: 3)
 class AyahModel {

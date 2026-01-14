@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
-import '../auth/login_page.dart';
 
 class SplashPage extends StatefulWidget {
-  const SplashPage({Key? key}) : super(key: key);
+  const SplashPage({super.key});
 
   @override
   State<SplashPage> createState() => _SplashPageState();
@@ -29,7 +28,7 @@ class _SplashPageState extends State<SplashPage>
     _navigateToHome();
   }
 
-  _navigateToHome() async {
+  Future<void> _navigateToHome() async {
     await Future.delayed(const Duration(seconds: 3), () {});
     if (mounted) {
       Navigator.of(context).pushReplacementNamed('/login');
