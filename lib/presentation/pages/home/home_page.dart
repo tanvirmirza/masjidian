@@ -112,56 +112,57 @@ class _HomePageState extends State<HomePage> {
                     ),
                   ),
                 ),
-                Expanded(
-                  child: GestureDetector(
-                    onTap: () => setState(() => _selectedTab = 1),
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                      decoration: BoxDecoration(
-                        border: Border(
-                          bottom: BorderSide(
-                            color: _selectedTab == 1
-                                ? Theme.of(context).colorScheme.primary
-                                : Colors.transparent,
-                            width: 2,
-                          ),
-                        ),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(
-                            Icons.map,
-                            color: _selectedTab == 1
-                                ? Theme.of(context).colorScheme.primary
-                                : Colors.grey,
-                          ),
-                          const SizedBox(width: 8),
-                          Text(
-                            'Map',
-                            style: TextStyle(
-                              color: _selectedTab == 1
-                                  ? Theme.of(context).colorScheme.primary
-                                  : Colors.grey,
-                              fontWeight: _selectedTab == 1
-                                  ? FontWeight.bold
-                                  : FontWeight.normal,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
+                // Expanded(
+                //   child: GestureDetector(
+                //     onTap: () => setState(() => _selectedTab = 1),
+                //     child: Container(
+                //       padding: const EdgeInsets.symmetric(vertical: 12),
+                //       decoration: BoxDecoration(
+                //         border: Border(
+                //           bottom: BorderSide(
+                //             color: _selectedTab == 1
+                //                 ? Theme.of(context).colorScheme.primary
+                //                 : Colors.transparent,
+                //             width: 2,
+                //           ),
+                //         ),
+                //       ),
+                //       child: Row(
+                //         mainAxisAlignment: MainAxisAlignment.center,
+                //         children: [
+                //           Icon(
+                //             Icons.map,
+                //             color: _selectedTab == 1
+                //                 ? Theme.of(context).colorScheme.primary
+                //                 : Colors.grey,
+                //           ),
+                //           const SizedBox(width: 8),
+                //           Text(
+                //             'Map',
+                //             style: TextStyle(
+                //               color: _selectedTab == 1
+                //                   ? Theme.of(context).colorScheme.primary
+                //                   : Colors.grey,
+                //               fontWeight: _selectedTab == 1
+                //                   ? FontWeight.bold
+                //                   : FontWeight.normal,
+                //             ),
+                //           ),
+                //         ],
+                //       ),
+                //     ),
+                //   ),
+                // ),
               ],
             ),
           ),
           // Content
-          Expanded(
-            child: _selectedTab == 0 ? _buildListView() : _buildMapView(),
-          ),
+          // Expanded(
+          //   child: _selectedTab == 0 ? _buildListView() : _buildMapView(),
+          // ),
         ],
       ),
+      
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () {
           Navigator.pushNamed(context, '/ar-qibla');

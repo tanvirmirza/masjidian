@@ -31,7 +31,7 @@ class _SplashPageState extends State<SplashPage>
   Future<void> _navigateToHome() async {
     await Future.delayed(const Duration(seconds: 3), () {});
     if (mounted) {
-      Navigator.of(context).pushReplacementNamed('/login');
+      Navigator.of(context).pushReplacementNamed('/home');
     }
   }
 
